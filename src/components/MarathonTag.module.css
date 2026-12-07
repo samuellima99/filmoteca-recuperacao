@@ -1,0 +1,15 @@
+.tag {
+  display: block;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.tag::before {
+  content: "🍿 ";
+}
