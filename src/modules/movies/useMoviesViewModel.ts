@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FavoriteMovie, Movie } from "@/api";
 import { getDirectors, matchesSearch, sortMovies, type SortBy } from "@/utils";
+import { title } from "process";
 
 export function useMoviesViewModel(movies: Movie[]) {
   const [search, setSearch] = useState("");
@@ -21,7 +22,7 @@ export function useMoviesViewModel(movies: Movie[]) {
     console.log("Atualizando o título da aba");
     document.title =
       favorites.length > 0 ? `(${favorites.length}) Filmoteca` : "Filmoteca";
-  });
+  },[title]);
 
   function isFavorite(id: string) {
     return favorites.some((movie) => movie.id === id);
@@ -36,11 +37,9 @@ export function useMoviesViewModel(movies: Movie[]) {
   }
 
   function toggleWatched(id: string) {
-    const movie = favorites.find((item) => item.id === id);
-    if (movie) {
-      movie.watched = !movie.watched;
-    }
-    setFavorites(favorites);
+    setFavorites(favorites.map(item => 
+      item.id === id ? {...item, watched: !item.watched } : item
+    ));
   }
 
   const selectedIndex = filteredMovies.findIndex(
