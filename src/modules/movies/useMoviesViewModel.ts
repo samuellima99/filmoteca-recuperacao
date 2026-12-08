@@ -21,7 +21,7 @@ export function useMoviesViewModel(movies: Movie[]) {
     console.log("Atualizando o título da aba");
     document.title =
       favorites.length > 0 ? `(${favorites.length}) Filmoteca` : "Filmoteca";
-  });
+  },[search]);
 
   function isFavorite(id: string) {
     return favorites.some((movie) => movie.id === id);

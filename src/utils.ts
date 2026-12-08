@@ -31,7 +31,7 @@ export function matchesSearch(movie: Movie, search: string): boolean {
   const title = movie.title.toLowerCase();
   const romanisedTitle = movie.romanisedTitle.toLowerCase();
 
-  return title.includes(text) && romanisedTitle.includes(text);
+  return title.includes(text) || romanisedTitle.includes(text);
 }
 
 export type SortBy = "year" | "title" | "score" | "duration";
