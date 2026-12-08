@@ -7,5 +7,14 @@ type Props = {
 
 // TODO Questão 04: implement this component.
 export default function MarathonTag({ minutes }: Props) {
-  return null;
+  return (
+    <span
+      className={styles.tag}>
+      {minutes <= 180
+        ? "Dá para ver hoje"
+        : minutes <= 360
+        ? "Programa de fim de semana"
+        : "Maratona de férias"}
+    </span>
+  );
 }
