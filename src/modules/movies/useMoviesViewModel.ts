@@ -21,7 +21,7 @@ export function useMoviesViewModel(movies: Movie[]) {
     console.log("Atualizando o título da aba");
     document.title =
       favorites.length > 0 ? `(${favorites.length}) Filmoteca` : "Filmoteca";
-  });
+  }, [favorites.length]);
 
   function isFavorite(id: string) {
     return favorites.some((movie) => movie.id === id);
@@ -36,11 +36,11 @@ export function useMoviesViewModel(movies: Movie[]) {
   }
 
   function toggleWatched(id: string) {
-    const movie = favorites.find((item) => item.id === id);
-    if (movie) {
-      movie.watched = !movie.watched;
-    }
-    setFavorites(favorites);
+    setFavorites((currentFavorites) =>
+      currentFavorites.map((movie) =>
+        movie.id === id ? { ...movie, watched: !movie.watched } : movie,
+      ),
+    );
   }
 
   const selectedIndex = filteredMovies.findIndex(
