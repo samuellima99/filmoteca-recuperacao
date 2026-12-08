@@ -1,0 +1,111 @@
+.card {
+  position: relative;
+}
+
+.open {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  border: 1px solid var(--border-gray);
+  transition: transform 0.2s ease;
+}
+
+/* The hover is on .card (and not on .open) so the card stays up when the
+   mouse is over the heart, and the heart goes up together with the card. */
+.card:hover .open {
+  transform: translateY(-4px);
+}
+
+.poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.score {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.original {
+  overflow: hidden;
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: italic;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  margin-top: 4px;
+  padding: 0 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.director {
+  padding: 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.heart {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.heart:hover {
+  transform: scale(1.1);
+}
+
+.card:hover .heart {
+  transform: translateY(-4px);
+}
+
+.card:hover .heart:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+.heartOn {
+  composes: heart;
+  background: var(--heart);
+  color: white;
+}

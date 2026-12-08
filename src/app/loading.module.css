@@ -1,0 +1,24 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 80vh;
+}
+
+.reel {
+  color: var(--primary);
+  animation: spin 1.4s linear infinite;
+}
+
+.text {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

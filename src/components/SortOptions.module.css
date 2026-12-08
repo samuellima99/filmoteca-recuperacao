@@ -1,0 +1,42 @@
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.label {
+  margin-right: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.option {
+  padding: 5px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.option:hover {
+  background: var(--surface-soft);
+  color: var(--primary-dark);
+}
+
+/* Same as .option, plus the light green background */
+.optionActive {
+  composes: option;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.optionActive:hover {
+  background: var(--primary-soft);
+}
