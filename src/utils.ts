@@ -24,14 +24,11 @@ export function getDirectors(movies: Movie[]): string[] {
   return directors;
 }
 
-// Searches the English title ("My Neighbor Totoro")
-// and the Japanese title ("Tonari no Totoro").
 export function matchesSearch(movie: Movie, search: string): boolean {
   const text = search.trim().toLowerCase();
-  const title = movie.title.toLowerCase();
-  const romanisedTitle = movie.romanisedTitle.toLowerCase();
+  const titles = [movie.title, movie.originalTitle, movie.romanisedTitle];
 
-  return title.includes(text) && romanisedTitle.includes(text);
+  return titles.some((title) => title.toLowerCase().includes(text));
 }
 
 export type SortBy = "year" | "title" | "score" | "duration";
